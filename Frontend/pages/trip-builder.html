@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سفرني | Safarni</title>
+  <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+  <meta name="theme-color" content="#00004d">
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Inter:wght@400;600;800&display=swap">
+  
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body data-page="trip-builder">
+  <a class="visually-hidden-focusable" href="#main" data-i18n="common.skip"></a>
+  <div id="site-nav"></div>
+  <main id="main" class="container section">
+    <h1 data-i18n="builder.title"></h1>
+    <div id="status" role="alert" hidden></div>
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md"><div class="stat"><div class="small text-muted" data-i18n="builder.places"></div><strong id="s-count"></strong></div></div>
+      <div class="col-6 col-md"><div class="stat"><div class="small text-muted" data-i18n="route.totalDistance"></div><strong id="s-dist"></strong></div></div>
+      <div class="col-6 col-md"><div class="stat"><div class="small text-muted" data-i18n="route.totalTime"></div><strong id="s-travel"></strong></div></div>
+      <div class="col-6 col-md"><div class="stat"><div class="small text-muted" data-i18n="builder.visitTime"></div><strong id="s-visit"></strong></div></div>
+      <div class="col-12 col-md"><div class="stat"><div class="small text-muted" data-i18n="builder.budget"></div><strong id="s-budget"></strong></div></div>
+    </div>
+    <p id="s-route-hint" class="small text-muted" data-i18n="builder.noRouteHint"></p>
+    <p class="small text-muted" data-i18n="builder.budgetNote"></p>
+    <form id="trip-form" class="row g-2 mb-4">
+      <div class="col-md-5"><label class="form-label small" for="t-name" data-i18n="create.name"></label><input id="t-name" class="form-control" required></div>
+      <div class="col-md-3"><label class="form-label small" for="t-start" data-i18n="create.start"></label><input id="t-start" type="date" class="form-control" required></div>
+      <div class="col-md-2"><label class="form-label small" for="t-days" data-i18n="create.days"></label><input id="t-days" type="number" min="1" max="30" class="form-control" required></div>
+      <div class="col-md-2 d-flex align-items-end"><button id="save-btn" class="btn btn-outline-secondary w-100" type="submit" data-i18n="builder.save"></button></div>
+    </form>
+    <h2 class="h5" data-i18n="builder.selected"></h2>
+    <ul id="trip-places" class="list-group mb-3"></ul>
+    <div class="row g-2 mb-4">
+      <div class="col"><label class="visually-hidden" for="add-select" data-i18n="builder.addPlace"></label><select id="add-select" class="form-select"></select></div>
+      <div class="col-auto"><button id="add-btn" type="button" class="btn btn-outline-secondary" data-i18n="builder.addPlace"></button></div>
+    </div>
+    <button id="optimize-btn" type="button" class="btn btn-safarni btn-lg" data-i18n="builder.optimize"></button>
+    <a class="btn btn-outline-secondary btn-lg" href="saved-trips.html" data-i18n="nav.trips"></a>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script src="../js/config.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/i18n-pages.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/trips.js"></script>
+  <script src="../js/places.js"></script>
+  <script>Layout.render("../"); I18n.apply();</script>
+</body>
+</html>
